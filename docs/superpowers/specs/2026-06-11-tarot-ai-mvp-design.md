@@ -60,9 +60,9 @@ After the user enters a question, the system recommends one spread and explains 
 2. The user enters a question.
 3. The system recommends a spread and deck style.
 4. The user confirms or adjusts the recommendation.
-5. The draw screen shows a short shuffle animation.
-6. The user selects the required number of card backs.
-7. Cards flip open one by one.
+5. The draw screen shows a short shuffle animation with cards moving as a deck, not only a static loading message.
+6. The user draws the required number of cards one by one from the deck interaction.
+7. Each drawn card travels into the user's main view, enlarges briefly for focus, then settles into the spread.
 8. The result page displays a concise answer, then deeper interpretation.
 9. The user can save the result, start over, or view recent history.
 
@@ -81,9 +81,11 @@ This view shows the recommended spread, recommended deck style, and a plain-lang
 This view provides light ritual interaction:
 
 - A short shuffle state lasting roughly one to two seconds.
-- A card-back selection layout.
-- A requirement to select the exact number of cards for the chosen spread.
-- A card flip transition for each selected card.
+- A tactile deck area where card backs move, fan, or slide during shuffle.
+- A draw interaction that pulls one card at a time from the deck, instead of flatly clicking all positions.
+- A focused draw reveal: the selected card animates toward the center of the viewport, scales up for readability, flips, and then moves into the next spread position.
+- A requirement to draw the exact number of cards for the chosen spread.
+- A card flip transition for each drawn card.
 
 The flow should stay fast. The ceremony should support the user's focus, not become a long loading ritual.
 
@@ -226,6 +228,7 @@ The MVP should test:
 
 - Spread recommendation for common question categories.
 - Correct card count per spread.
+- Sequential draw interaction state: only the next card can be drawn, each drawn card gets an enlarged focus reveal, and the result cannot be generated until all cards are drawn.
 - No duplicate card draws in one reading.
 - Upright and reversed state handling.
 - AI request contains fixed meanings and safety instructions.
